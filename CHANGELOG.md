@@ -2,6 +2,29 @@
 
 All notable changes to this project will be documented in this file.
 
+## 7.1.0 - Unreleased
+
+### Added
+
+- English and Arabic translations under the `readable` namespace, published with the `readable-translations` tag (also `pharaonic`, `laravel-readable` and `pharaonic-translations`).
+
+### Changed
+
+- `getCompactNumber()` translates its `K`, `M`, `B` and `T` suffixes in the current locale (Arabic: `77 ألف`). English output is unchanged.
+- The `Wrong Input Type.` message of the `TypeError` for non-numeric input is translated in the current locale.
+- Every PHP file declares `strict_types`. Calls from your code, helpers and Blade views keep PHP's usual coercion.
+- The helpers file is `src/helpers.php`.
+- CI runs validation, style, static analysis, tests, the security audit and an archive check in order, behind one quality gate, with third-party actions pinned to commit SHAs.
+- The upgrade guide is the last documentation section.
+
+### Behavior Changes from 7.0.x
+
+- With a non-English locale that has a translation (Arabic), compact numbers and the `TypeError` message are no longer English. Publish the translations to change them.
+
+### Compatibility
+
+- `illuminate/container` and `illuminate/contracts` are declared, at `^7.30` like the other components; both were already installed through `illuminate/view`.
+
 ## 7.0.0 - 2026-10-11
 
 ### Compatibility
