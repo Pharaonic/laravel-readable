@@ -1,12 +1,22 @@
-## Upgrading from 1.x
+## Upgrade Guide
+
+### From 10.0 to 10.1
+
+No code changes are needed.
+
+- `getCompactNumber()` (and `readable_compact_number()`, `@readableCompactNumber`, the deprecated `getHumanNumber()` names) translates its `K`, `M`, `B` and `T` suffixes. English output is unchanged; with the `ar` locale, `77700` prints `77 ألف` instead of `77K`. To keep the English suffixes in every locale, publish the translations and copy the English lines into `lang/vendor/readable/ar/messages.php`.
+- The `Wrong Input Type.` message of the `TypeError` thrown for non-numeric input is translated too (`نوع المدخل غير صحيح.` in Arabic). Code that compares the message text should catch the `TypeError` class instead.
+- The package's source files declare `strict_types`. This only affects calls made inside the package, so your own calls, helpers and Blade views keep PHP's usual type coercion.
+
+### From 1.x
 
 Every 1.x method, helper, Blade directive and the `Readable` alias still work with the same signatures, and every correct 1.x output is unchanged. The upgrade fixes values that 1.x got wrong and introduces clearer names; the 1.x names stay as deprecated aliases.
 
-### Requirements
+#### Requirements
 
 6.x requires PHP 8.0 and Laravel 6.20+. The package now depends on `illuminate/support`, `illuminate/view` and `pharaonic/php-readable` instead of `laravel/framework`.
 
-### Renamed APIs
+#### Renamed APIs
 
 Six methods have clearer names, helpers are now `snake_case`, and Blade directives are now camelCase. The 1.x names call the new ones and return the same values.
 
@@ -42,7 +52,7 @@ The new methods also use clearer parameter names, which matters only with named 
 The 1.x names are deprecated. They keep working on every current line and are removed in the first line that supports PHP 8.6. Move to the new names when you upgrade.
 :::
 
-### Fixed Values
+#### Fixed Values
 
 The table uses the 1.x names; the new names return the same values.
 
@@ -71,7 +81,7 @@ Readable::getDate($date, 'Asia/Riyadh'); // "25 April 2020"
 $date->tzName;                           // "UTC" (1.x: "Asia/Riyadh")
 ```
 
-### Other Changes
+#### Other Changes
 
 - `getNumberInWords()` spells English without the intl extension. Other languages throw `MissingIntlExtension` when intl is missing.
 - `getNumberInWords(INF)` and `getNumberInWords(NAN)` throw `InvalidArgumentException` (1.x printed `infinity` and `not a number`).
