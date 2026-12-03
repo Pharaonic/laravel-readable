@@ -1,7 +1,6 @@
 - Getting Started
   - [Overview](#overview)
   - [Installation](#installation)
-  - [Upgrading from 1.x](#upgrading)
 - Usage
   - [Basic Usage](#basic-usage)
   - [Numbers](#numbers)
@@ -17,3 +16,5 @@
   - [Troubleshooting](#troubleshooting)
 - Community
   - [Contributors](#contributors)
+- Upgrades
+  - [Upgrade Guide](#upgrade-guide)

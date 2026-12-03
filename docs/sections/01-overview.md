@@ -6,7 +6,7 @@
 
 # Laravel Readable
 
-Laravel Readable turns raw values into text people can read: numbers with thousands separators or `K`/`M`/`B` suffixes, numbers in words, dates, times, date differences, durations and file sizes. Every formatter is available as a static method, a global helper and a Blade directive. Number grouping, spelling and byte sizes come from [PHP Readable](https://github.com/Pharaonic/php-readable), and dates and durations from Carbon, so they follow your application locale.
+Laravel Readable turns raw values into text people can read: numbers with thousands separators or `K`/`M`/`B` suffixes, numbers in words, dates, times, date differences, durations and file sizes. Every formatter is available as a static method, a global helper and a Blade directive. Number grouping, spelling and byte sizes come from [PHP Readable](https://github.com/Pharaonic/php-readable), and dates and durations from Carbon, so they follow your application locale. The compact-number suffixes are translated too, in English and Arabic.
 
 :::features
 ### Readable Numbers {icon="chart"}
