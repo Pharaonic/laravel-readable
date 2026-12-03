@@ -27,6 +27,8 @@
     },
     "require": {
         "php": ">=8.0 <8.1",
+        "illuminate/container": "^6.20",
+        "illuminate/contracts": "^6.20",
         "illuminate/support": "^6.20",
         "illuminate/view": "^6.20",
         "pharaonic/php-readable": "~8.0.3"
