@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 // Legacy (1.x) global helpers.
 
 test('number helpers', function () {
