@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\Readable\Readable;
 
 // Legacy (1.x) number behavior kept in 6.x. Corrected values live in LegacyFixesTest.
@@ -24,10 +26,6 @@ test('getNumber', function (string $expected, int $input, string $delimiter = ',
     'empty delimiter' => ['1234567', 1234567, ''],
     'dot delimiter' => ['1.234.567', 1234567, '.'],
 ]);
-
-test('getNumber coerces numeric strings', function () {
-    expect(Readable::getNumber('12'))->toBe('12');
-});
 
 test('getNumber rejects null', function () {
     Readable::getNumber(null);

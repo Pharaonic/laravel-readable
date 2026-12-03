@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\Readable\Tests\TestCase;
 
 uses(TestCase::class)->in('Compatibility', 'Feature', 'Unit');
