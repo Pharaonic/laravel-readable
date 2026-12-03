@@ -45,7 +45,7 @@
             "Pharaonic\\Laravel\\Readable\\": "src/"
         },
         "files": [
-            "src/Helpers.php"
+            "src/helpers.php"
         ]
     },
     "autoload-dev": {

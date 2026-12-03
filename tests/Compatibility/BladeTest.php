@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Readable\Tests\Compatibility;
 
 use Illuminate\Support\Facades\Blade;
@@ -74,6 +76,16 @@ class BladeTest extends TestCase
         $this->requiresIntl();
 
         $this->assertSame('seven thousand seven hundred twenty-one', $this->render('@ReadableNumberToString(7721)'));
+    }
+
+    /**
+     * Compiled views have no strict_types declaration, so a numeric string is coerced as in 1.x.
+     * (This test file is strict, so it calls through a view to keep a non-strict caller.)
+     */
+    public function test_get_number_coerces_numeric_strings_from_a_view(): void
+    {
+        $this->assertSame('12', $this->render("@readableNumber('12')"));
+        $this->assertSame('12', $this->render("@ReadableNumber('12')"));
     }
 
     public function test_directive_without_arguments_compiles_to_an_empty_call(): void

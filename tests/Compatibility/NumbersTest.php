@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Readable\Tests\Compatibility;
 
 use Pharaonic\Laravel\Readable\Readable;
@@ -31,11 +33,6 @@ class NumbersTest extends TestCase
             'empty delimiter' => ['1234567', 1234567, ''],
             'dot delimiter' => ['1.234.567', 1234567, '.'],
         ];
-    }
-
-    public function test_get_number_coerces_numeric_strings(): void
-    {
-        $this->assertSame('12', Readable::getNumber('12'));
     }
 
     public function test_get_number_rejects_null(): void
