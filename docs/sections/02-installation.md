@@ -17,6 +17,16 @@ composer require pharaonic/laravel-readable
 
 There is no configuration to publish and no migration to run.
 
+### Translations
+
+The package ships English and Arabic lines for its own text: the compact-number suffixes and the `TypeError` message. Dates and durations are translated by Carbon. To change a line, publish the translations and edit them in `resources/lang/vendor/readable`:
+
+```bash title="Terminal" no-line-numbers
+php artisan vendor:publish --tag=readable-translations
+```
+
+A locale without a translation falls back to your `fallback_locale`, then to English.
+
 :::success Installation Complete
 You're all set! Try `@readableNumber(10203040)` in any Blade view.
 :::

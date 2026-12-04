@@ -7,7 +7,7 @@ All methods are static on `Pharaonic\Laravel\Readable\Readable`, also available 
 | Method | Description | Returns |
 | --- | --- | --- |
 | `getNumber(int $input, string $delimiter = ',')` | Integer with grouped thousands. | `string` |
-| `getCompactNumber(int $input, bool $showDecimal = false, int $decimals = 0)` | Number with a `K`, `M`, `B` or `T` suffix. Truncated without `$showDecimal`, rounded with it. | `string` |
+| `getCompactNumber(int $input, bool $showDecimal = false, int $decimals = 0)` | Number with a `K`, `M`, `B` or `T` suffix, translated in the current locale. Truncated without `$showDecimal`, rounded with it. | `string` |
 | `getNumberInWords(int\|float $input, string $locale = 'en')` | Number in words. Non-English locales need intl. | `string` |
 | `getDecimal(int\|float $input, int $decimals = 2, string $point = '.', string $delimiter = ',')` | Number with fixed decimals. | `string` |
 | `getDecimalOrInteger(int\|float $input, int $decimals = 2, string $point = '.', string $delimiter = ',')` | Like `getDecimal()`, without decimals for whole values. | `string` |
@@ -34,7 +34,7 @@ All methods are static on `Pharaonic\Laravel\Readable\Readable`, also available 
 
 | Exception | Thrown by | When |
 | --- | --- | --- |
-| `TypeError('Wrong Input Type.')` | `getNumberInWords()`, `getDecimal()`, `getDecimalOrInteger()` | The input is not an `int` or a `float`. |
+| `TypeError('Wrong Input Type.')`, translated in the current locale | `getNumberInWords()`, `getDecimal()`, `getDecimalOrInteger()` | The input is not an `int` or a `float`. |
 | `InvalidArgumentException` | `getNumberInWords()` | The input is `INF` or `NAN`, or (on newer ICU builds) `$locale` is not a valid locale. |
 | `Pharaonic\Readable\Exceptions\MissingIntlExtension` | `getNumberInWords()` | A non-English locale without the intl extension. |
 | `InvalidArgumentException` (Carbon's `InvalidFormatException` on recent Carbon 2 releases) | Date methods | Carbon can't parse the input. |

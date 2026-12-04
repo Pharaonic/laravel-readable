@@ -24,7 +24,7 @@ Only to spell numbers in a language other than English, such as `readable_number
 
 ## Are dates and durations translated?
 
-Yes. Month names, day names and words such as `years` and `before` come from Carbon, which follows your application locale.
+Yes. Month names, day names and words such as `years` and `before` come from Carbon, which follows your application locale. The `K`, `M`, `B` and `T` suffixes of compact numbers come from the package's English and Arabic translations.
 
 ## Why does `readable_compact_number(1500)` print `1K`?
 
