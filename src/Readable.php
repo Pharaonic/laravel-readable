@@ -1,10 +1,14 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Readable;
 
 use Carbon\Carbon;
 use Carbon\CarbonInterval;
 use DateTimeInterface;
+use Illuminate\Container\Container;
+use Illuminate\Contracts\Translation\Translator;
 use Illuminate\Support\Carbon as IlluminateCarbon;
 use Pharaonic\Readable\Bytes;
 use Pharaonic\Readable\Number;
@@ -13,9 +17,15 @@ use TypeError;
 class Readable
 {
     /**
-     * Compact number units, from the smallest.
+     * Compact number units, from the smallest: English suffix and translation key.
      */
-    private const COMPACT_NUMBER_UNITS = ['', 'K', 'M', 'B', 'T'];
+    private const COMPACT_NUMBER_UNITS = [
+        ['', ''],
+        ['K', 'thousand'],
+        ['M', 'million'],
+        ['B', 'billion'],
+        ['T', 'trillion'],
+    ];
 
     /**
      * Seconds per time length unit. A year is 365 days and a month is 30 days.
@@ -68,7 +78,14 @@ class Readable
             $value = $absolute / 1000 ** ++$unit;
         }
 
-        return ($input < 0 ? '-' : '').number_format($value, $decimals).self::COMPACT_NUMBER_UNITS[$unit];
+        $number = ($input < 0 ? '-' : '').number_format($value, $decimals);
+        [$suffix, $key] = self::COMPACT_NUMBER_UNITS[$unit];
+
+        if ($key === '') {
+            return $number;
+        }
+
+        return self::translate('compact.'.$key, ['number' => $number], $number.$suffix);
     }
 
     /**
@@ -324,7 +341,27 @@ class Readable
     private static function assertNumber($input): void
     {
         if (! is_int($input) && ! is_float($input)) {
-            throw new TypeError('Wrong Input Type.');
+            throw new TypeError(self::translate('wrong_input_type', [], 'Wrong Input Type.'));
         }
+    }
+
+    /**
+     * Translate a package line in the current locale, or return the English text when the
+     * application has no translator or no line for the key.
+     *
+     * @param  array<string, string>  $replace
+     */
+    private static function translate(string $key, array $replace, string $english): string
+    {
+        $container = Container::getInstance();
+
+        if (! $container->bound('translator')) {
+            return $english;
+        }
+
+        $translator = $container->make('translator');
+        $line = $translator instanceof Translator ? $translator->get('readable::messages.'.$key, $replace) : null;
+
+        return is_string($line) && $line !== 'readable::messages.'.$key ? $line : $english;
     }
 }
