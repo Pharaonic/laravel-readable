@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Illuminate\Support\Facades\Blade;
 
 // Deprecated 1.x Blade directives. They compile to the canonical methods and echo the raw (unescaped) result.
@@ -47,6 +49,13 @@ test('number to string directive renders', function () {
     $this->requiresIntl();
 
     expect(renderBlade('@ReadableNumberToString(7721)'))->toBe('seven thousand seven hundred twenty-one');
+});
+
+// Compiled views have no strict_types declaration, so a numeric string is coerced as in 1.x.
+// This file is strict, so it calls through a view to keep a non-strict caller.
+test('getNumber coerces numeric strings from a view', function () {
+    expect(renderBlade("@readableNumber('12')"))->toBe('12')
+        ->and(renderBlade("@ReadableNumber('12')"))->toBe('12');
 });
 
 test('directive without arguments compiles to an empty call', function () {
