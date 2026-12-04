@@ -27,6 +27,8 @@
     },
     "require": {
         "php": ">=8.0 <8.3",
+        "illuminate/container": "^9.33",
+        "illuminate/contracts": "^9.33",
         "illuminate/support": "^9.33",
         "illuminate/view": "^9.33",
         "pharaonic/php-readable": "~8.0.3 || ~8.1.2 || ~8.2.2"
@@ -46,7 +48,7 @@
             "Pharaonic\\Laravel\\Readable\\": "src/"
         },
         "files": [
-            "src/Helpers.php"
+            "src/helpers.php"
         ]
     },
     "autoload-dev": {
@@ -91,6 +93,7 @@
                 "ignore": {
                     "laravel/framework": "No fixed release within Laravel 9; the application chooses the framework release.",
                     "symfony/http-foundation": "No fixed release within Laravel 9; the application chooses the framework release.",
+                    "symfony/http-kernel": "No fixed release within Laravel 9; the application chooses the framework release.",
                     "symfony/mailer": "No fixed release within Laravel 9; the application chooses the framework release.",
                     "symfony/mime": "No fixed release within Laravel 9; the application chooses the framework release.",
                     "symfony/process": "No fixed release within Laravel 9; the application chooses the framework release.",

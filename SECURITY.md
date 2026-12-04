@@ -2,18 +2,12 @@
 
 ## Supported versions
 
-Only the latest major version receives security fixes.
+Security fixes are provided for package lines that are currently documented as supported.
 
 ## Reporting a vulnerability
 
-Please **do not** report security vulnerabilities through public GitHub issues, discussions, or pull requests.
+Please do **not** open a public issue for a suspected vulnerability.
 
-Report them privately through [GitHub Security Advisories](https://github.com/Pharaonic/laravel-readable/security/advisories/new), or by email to the maintainer listed in `composer.json`.
+Use GitHub's private vulnerability reporting / security advisory flow for this repository when available. Include a clear description, affected versions, reproduction details, and expected impact.
 
-Please include:
-
-- The affected package version
-- A description of the vulnerability and its impact
-- Steps or code to reproduce it
-
-You will receive a response as soon as possible. Once a fix is released, the vulnerability will be disclosed publicly with credit to the reporter, unless you prefer to stay anonymous.
+Security reports will be reviewed before public disclosure or release notes are prepared.
