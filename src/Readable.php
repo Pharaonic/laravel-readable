@@ -206,7 +206,7 @@ class Readable
     }
 
     /**
-     * Get Readable Relative DateTime: "3 days ago", or "29 years before" against $other
+     * Get Readable Relative DateTime: "3 days before", against $other or now
      *
      * @param  \DateTimeInterface|string|null  $date
      * @param  \DateTimeInterface|string|null  $other  Now when null.
