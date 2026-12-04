@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## 13.2.0 - Unreleased
 
+### Added
+
+- Laravel Boost resources: a `resources/boost/guidelines/core.blade.php` guideline and a `readable-development` skill, installed into your coding agent by `php artisan boost:install`. The docs have an AI Ready section.
+
 ### Fixed
 
 - The quick look on the package page states the file size it formats (1536 bytes: `1.54 KB` by default, `1.5 KiB` with `false` for binary units).
