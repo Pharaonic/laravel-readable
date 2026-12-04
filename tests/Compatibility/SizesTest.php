@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Pharaonic\Laravel\Readable\Readable;
 
 // Legacy (1.x) file size behavior kept in 6.x. Corrected values live in LegacyFixesTest.

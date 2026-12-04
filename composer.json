@@ -27,6 +27,8 @@
     },
     "require": {
         "php": ">=8.2 <8.5",
+        "illuminate/container": "^11.0",
+        "illuminate/contracts": "^11.0",
         "illuminate/support": "^11.0",
         "illuminate/view": "^11.0",
         "pharaonic/php-readable": "~8.2.2 || ~8.3.2 || ~8.4.2"
@@ -46,7 +48,7 @@
             "Pharaonic\\Laravel\\Readable\\": "src/"
         },
         "files": [
-            "src/Helpers.php"
+            "src/helpers.php"
         ]
     },
     "autoload-dev": {
