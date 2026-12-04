@@ -4,9 +4,9 @@ Install the package with Composer. Laravel discovers the service provider and th
 
 ### Requirements
 
-- PHP 8.3, 8.4 or 8.5
+- PHP 8.3, 8.4, 8.5 or 8.6
 - Laravel 13.0 or newer within 13.x
-- `pharaonic/php-readable` 8.3.2+ on PHP 8.3, 8.4.2+ on PHP 8.4 or 8.5.2+ on PHP 8.5 (installed automatically)
+- `pharaonic/php-readable` 8.3.2+ on PHP 8.3, 8.4.2+ on PHP 8.4, 8.5.2+ on PHP 8.5 or 8.6.0+ on PHP 8.6 (installed automatically)
 - `ext-intl`, only to spell numbers in a language other than English
 
 ### Composer Installation
