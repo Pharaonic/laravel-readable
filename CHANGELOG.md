@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file.
 
+## 8.1.1 - Unreleased
+
+### Fixed
+
+- The quick look on the package page states the file size it formats (1536 bytes: `1.54 KB` by default, `1.5 KiB` with `false` for binary units).
+
 ## 8.1.0 - 2026-12-04
 
 ### Added
