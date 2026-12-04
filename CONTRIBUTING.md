@@ -1,230 +1,39 @@
 # Contributing
 
-Contributions are welcome. Please follow the workflow below before opening a pull request.
+Thanks for contributing to this Pharaonic package.
 
-## Setup
+## Branches
 
-Fork the repository, then clone your fork:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/laravel-readable.git
-cd laravel-readable
-composer install
-```
-
-Add the original repository as `upstream`:
-
-```bash
-git remote add upstream https://github.com/Pharaonic/laravel-readable.git
-```
-
-## Choose the target branch
-
-Use the branch matching the Laravel version you want to support.
+Each supported Laravel major has its own line, from the package's documented minimum through its newest supported major. See `MAINTAINING.md` for the actual lines; a package may have an approved minimum above Laravel 6. All lines carry the same package code, with documented compatibility/tooling differences. A line only uses syntax and APIs available on its lowest supported PHP and Laravel. `develop` follows the newest line.
 
 ```text
-6.x → Laravel 6
-7.x → Laravel 7
+6.x  → Laravel 6
+...
+13.x → Laravel 13
 ```
 
-Example:
+Open fixes against the oldest affected line; maintainers port them to the other lines.
 
-```bash
-git checkout 7.x
-git pull upstream 7.x
-```
+## Before coding
 
-Always start your work from the appropriate Laravel version branch.
+- Target the correct Laravel line.
+- Keep changes focused.
+- Prefer native Laravel capabilities over new abstractions/dependencies.
+- Keep framework-independent logic in the underlying `pharaonic/php-*` library when the package builds on one.
+- Preserve public compatibility; configuration keys, publish tags, and Blade/Artisan names are public API.
 
-## Create a working branch
+## Local quality gate
 
-Create a branch from the target version branch:
-
-```bash
-git checkout -b fix/size-rounding
-```
-
-Recommended prefixes:
-
-```text
-feature/
-fix/
-refactor/
-test/
-docs/
-chore/
-```
-
-Examples:
-
-```text
-feature/human-number-locale
-fix/size-rounding
-refactor/time-length
-test/blade-directives
-docs/usage-examples
-chore/update-dependencies
-```
-
-## Make your changes
-
-- Keep each change focused.
-- Follow the existing project structure and coding style.
-- Add or update tests for behavior changes.
-- Preserve backward compatibility whenever possible.
-- Keep Laravel-specific functionality inside this package.
-- Keep framework-agnostic formatting inside `pharaonic/php-readable`.
-- Do not change an existing output unless it is wrong; add the old and new value to `tests/Unit/LegacyFixesTest.php`.
-- Update `/docs` when the public API or usage changes.
-- Update `CHANGELOG.md` under `Unreleased` when applicable.
-- Do not introduce breaking changes without discussing them in an issue first.
-
-If a change belongs to framework-agnostic formatting rather than the Laravel integration, it should normally be contributed to:
-
-```text
-pharaonic/php-readable
-```
-
-instead.
-
-## Run checks
-
-Before opening a pull request:
+Install dependencies and run:
 
 ```bash
 composer check
-composer validate --strict
 ```
 
-All checks must pass.
+The package expects formatting, static analysis, tests, Composer validation, and security audit to pass.
 
-The package must also be tested against the Laravel version targeted by the branch.
+## Pull requests
 
-For example:
+Keep the PR focused, target the line you started from, and explain what changed and why. Public API additions should be deliberate and small.
 
-```text
-7.x → Laravel 7
-```
-
-## Commit your changes
-
-Use clear and concise commit messages.
-
-Examples:
-
-```text
-Add locale support to getCompactNumber
-Fix size rounding at unit boundaries
-Update Laravel 7 compatibility
-Update usage documentation
-```
-
-Avoid vague commit messages such as:
-
-```text
-fix
-update
-changes
-work
-```
-
-## Push and open a pull request
-
-Push your working branch:
-
-```bash
-git push origin fix/size-rounding
-```
-
-Open the pull request against the same Laravel version branch you started from.
-
-Example:
-
-```text
-fix/size-rounding
-        ↓
-       7.x
-```
-
-Do not submit the pull request against another Laravel version branch.
-
-Do not submit the same change to multiple version branches unless requested by the maintainers.
-
-## Pull request guidelines
-
-Before submitting your pull request, make sure:
-
-- The target Laravel branch is correct.
-- Tests have been added or updated when necessary.
-- All automated checks pass.
-- Documentation has been updated when necessary.
-- `CHANGELOG.md` has been updated when appropriate.
-- The pull request contains only relevant changes.
-
-Provide a clear description of:
-
-- What was changed.
-- Why the change was necessary.
-- Which Laravel version is targeted.
-- Any backward compatibility considerations.
-- Any related issues.
-
-If the pull request fixes an issue:
-
-```text
-Fixes #123
-```
-
-## Dependency changes
-
-Changes to the supported versions of:
-
-```text
-PHP
-Laravel
-pharaonic/php-readable
-```
-
-should be made carefully.
-
-Do not broaden or restrict dependency constraints without considering the compatibility policy of the target branch.
-
-Changes to framework-agnostic formatting should be implemented in `pharaonic/php-readable` first and then consumed by `laravel-readable`.
-
-## Breaking changes
-
-Breaking changes should not be introduced without prior discussion.
-
-Open an issue first and explain:
-
-- The current behavior.
-- The proposed behavior.
-- Why the breaking change is necessary.
-- The affected Laravel versions.
-- Possible migration paths.
-
-Breaking changes may be deferred to a future version branch.
-
-## Documentation
-
-Documentation lives in:
-
-```text
-/docs
-```
-
-If your change affects the public API, helpers, Blade directives, or user-facing behavior, update the corresponding documentation in the same pull request.
-
-Code and documentation should remain synchronized.
-
-Code and documentation should remain synchronized.
-
-## Security
-
-Do not report security vulnerabilities through public GitHub issues.
-
-See [SECURITY.md](SECURITY.md).
-
-## License
-
-By contributing to this project, you agree that your contributions will be licensed under the same license as the project.
+Security vulnerabilities must follow `SECURITY.md`, not a public PR or issue.

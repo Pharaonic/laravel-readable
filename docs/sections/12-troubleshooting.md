@@ -4,6 +4,12 @@
 
 `getDecimal()`, `getDecimalOrInteger()` and `getNumberInWords()` accept only `int` and `float`. Database columns such as `decimal` come back as strings, so cast them: `readable_decimal((float) $order->total)`.
 
+The message is translated, so in Arabic it reads `نوع المدخل غير صحيح.`
+
+### Compact numbers print `ألف` instead of `K`
+
+The suffix follows the application locale. Publish the translations (`php artisan vendor:publish --tag=readable-translations`) and change the lines in `resources/lang/vendor/readable/ar/messages.php`.
+
 ### `MissingIntlExtension` when spelling a number
 
 You passed a language other than `en` to `getNumberInWords()` and the intl extension isn't installed. Install `ext-intl`, or use English.
