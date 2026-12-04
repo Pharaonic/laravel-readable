@@ -102,7 +102,7 @@ if (! function_exists('readable_date_time')) {
 
 if (! function_exists('readable_relative_date_time')) {
     /**
-     * Get Readable Relative DateTime: "3 days ago"
+     * Get Readable Relative DateTime: "3 days before"
      *
      * @param  \DateTimeInterface|string|null  $date
      * @param  \DateTimeInterface|string|null  $other
