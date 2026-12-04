@@ -26,6 +26,15 @@ Readable::getCompactNumber(999999, true);     // "1.0M"
 Readable::getCompactNumber(-1500);            // "-1K"
 ```
 
+The suffix follows the application locale. English is unchanged; Arabic prints the unit as a word:
+
+```php
+app()->setLocale('ar');
+
+Readable::getCompactNumber(77700);        // "77 ألف"
+Readable::getCompactNumber(1250000, true); // "1.3 مليون"
+```
+
 Without `$showDecimal`, the value is truncated to whole units (`1500` → `1K`). With it, the value is rounded to `$decimals` places (1 by default) and moves to the next unit when rounding reaches 1000. Values past 999T keep the `T` suffix.
 
 :::tip Fixed Decimals

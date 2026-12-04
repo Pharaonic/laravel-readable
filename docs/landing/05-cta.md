@@ -9,4 +9,4 @@ buttons:
     icon: arrow-right
 ---
 
-Read the full documentation for installation, readable numbers, numbers in words, dates and times, date differences, durations, file sizes, the global helpers, the Blade directives, upgrading from 1.x, and real-world examples.
+Read the full documentation for installation, readable numbers, numbers in words, dates and times, date differences, durations, file sizes, the global helpers, the Blade directives, the upgrade guide, and real-world examples.
