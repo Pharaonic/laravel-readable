@@ -16,9 +16,9 @@ Number and byte formatting lives in `pharaonic/php-readable`. Fix formatting bug
 
 ## Public API invariants
 
-Configuration keys (`pharaonic.readable.*`), publish tags, and registered Blade, Artisan, macro, and validation names are public API.
+Publish tags, translation keys, and registered Blade, Artisan, macro, and validation names are public API.
 
-- The package has no configuration, publishable resources, or translations.
+- The package has no configuration. Translations live in `resources/lang` (English and Arabic), namespace `readable`, published with the tags `pharaonic`, `laravel-readable`, `pharaonic-translations` and `readable-translations`. English output never changes through them; a missing translator or line falls back to the English text.
 - Canonical names: `Readable::get*()` methods, `snake_case` global helpers (`readable_number()`), and camelCase Blade directives (`@readableNumber`).
 - The 1.x names (`getHumanNumber()`, `ReadableNumber()`, `@ReadableNumber`, …) are deprecated aliases with their 1.x signatures, including parameter names. They stay on every existing line and are removed only in the first line that supports PHP 8.6.
 - Blade directives are registered by `BladeDirectives`, not inline in the provider, and echo the result unescaped, as in 1.x.

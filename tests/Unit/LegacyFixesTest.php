@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Pharaonic\Laravel\Readable\Tests\Unit;
 
 use Carbon\Carbon;

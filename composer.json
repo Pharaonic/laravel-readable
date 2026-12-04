@@ -27,6 +27,8 @@
     },
     "require": {
         "php": ">=8.0 <8.1",
+        "illuminate/container": "^6.20",
+        "illuminate/contracts": "^6.20",
         "illuminate/support": "^6.20",
         "illuminate/view": "^6.20",
         "pharaonic/php-readable": "~8.0.3"
@@ -45,7 +47,7 @@
             "Pharaonic\\Laravel\\Readable\\": "src/"
         },
         "files": [
-            "src/Helpers.php"
+            "src/helpers.php"
         ]
     },
     "autoload-dev": {
@@ -89,6 +91,7 @@
                     "league/commonmark": "No fixed release within Laravel 6; the application chooses the framework release.",
                     "league/flysystem": "No fixed release within Laravel 6; the application chooses the framework release.",
                     "symfony/http-foundation": "No fixed release within Laravel 6; the application chooses the framework release.",
+                    "symfony/http-kernel": "No fixed release within Laravel 6; the application chooses the framework release.",
                     "symfony/process": "No fixed release within Laravel 6; the application chooses the framework release.",
                     "symfony/routing": "No fixed release within Laravel 6; the application chooses the framework release."
                 }
