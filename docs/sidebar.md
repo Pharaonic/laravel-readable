@@ -9,6 +9,7 @@
   - [File Sizes](#file-sizes)
   - [Helpers](#helpers)
   - [Blade Directives](#blade-directives)
+  - [AI Ready](#ai-ready)
 - API Reference
   - [Methods](#api-reference)
 - Examples
