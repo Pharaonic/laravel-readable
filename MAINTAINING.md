@@ -31,6 +31,10 @@ Publish tags, translation keys, and registered Blade, Artisan, macro, and valida
 - `tests/Compatibility` pins the 1.x behavior that is kept.
 - `ext-intl` is optional: only non-English `getNumberInWords()` needs it. CI runs one job without intl.
 
+## Laravel Boost
+
+From `10.x` on, the package ships Laravel Boost resources: `resources/boost/guidelines/core.blade.php` and `resources/boost/skills/readable-development/SKILL.md`, checked by `tests/Unit/BoostResourcesTest.php`. They describe only public API, stay the same on every line from `10.x` (except the guideline's Boost 2 note on `10.x`), and change with it. The lines below `10.x` have none, because Boost needs Laravel 10.
+
 ## Branch notes
 
 Fixes land on the oldest affected line and are ported to every later line and `develop`.
