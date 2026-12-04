@@ -9,6 +9,8 @@ badges:
     color: purple
   - label: "{package.downloadsShort}+ downloads"
     color: blue
+  - label: AI Ready · Laravel Boost
+    color: violet
 eyebrow: "{package.name}"
 title: Raw values,
 highlight: human words
@@ -27,4 +29,4 @@ labels:
   copied: Copied!
 ---
 
-Readable numbers, dates and sizes in Laravel, zero setup. Print `77.7K`, `1.5 KB` or `3 months 29 minutes` with `@readableCompactNumber`, `@readableFileSize` and `@readableDuration`.
+Readable numbers, dates and sizes in Laravel, zero setup. Print `77.7K`, `1.5 KB` or `3 months 29 minutes` with `@readableCompactNumber`, `@readableFileSize` and `@readableDuration`. It is AI ready: `php artisan boost:install` teaches your coding agent every formatter through Laravel Boost.
