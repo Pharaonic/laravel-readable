@@ -2,11 +2,16 @@
 - Laravel Package {color=blue}
 - {release.label} {color=green}
 - {package.license} License {color=purple}
+- AI Ready {color=violet}
 :::
 
 # Laravel Readable
 
 Laravel Readable turns raw values into text people can read: numbers with thousands separators or `K`/`M`/`B` suffixes, numbers in words, dates, times, date differences, durations and file sizes. Every formatter is available as a static method, a global helper and a Blade directive. Number grouping, spelling and byte sizes come from [PHP Readable](https://github.com/Pharaonic/php-readable), and dates and durations from Carbon, so they follow your application locale. The compact-number suffixes are translated too, in English and Arabic.
+
+:::success AI Ready
+Laravel Readable ships Laravel Boost resources: a guideline loaded in every session, which Boost 1 installs on Laravel 10, and a `readable-development` skill for Boost 2. Run `php artisan boost:install` and Claude Code, Cursor, Codex, Copilot or Gemini CLI format values with the package. See [AI Ready](#ai-ready).
+:::
 
 :::features
 ### Readable Numbers {icon="chart"}
@@ -26,6 +31,9 @@ Print 29 years before, or every unit between two dates.
 
 ### File Sizes {icon="folder"}
 1500 bytes becomes 1.5 KB, and 7168 bytes becomes 7 KiB.
+
+### AI Ready {icon="bot"}
+Laravel Boost guideline and skill included, so php artisan boost:install teaches your coding agent the package.
 :::
 
 :::info Quick Tip

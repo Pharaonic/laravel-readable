@@ -23,4 +23,7 @@ items:
   - icon: code-brackets
     title: Three Ways to Call
     text: '`Readable::getFileSize()`, `readable_file_size()` or `@readableFileSize()`, with the same arguments.'
+  - icon: bot
+    title: AI Ready
+    text: "Ships a Laravel Boost guideline, installed by `php artisan boost:install`, so Claude Code, Cursor, Codex or Copilot know every formatter; the `readable-development` skill is a Boost 2 addition."
 ---

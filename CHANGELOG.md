@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file.
 
 ## 10.2.0 - Unreleased
 
+### Added
+
+- Laravel Boost resources: a `resources/boost/guidelines/core.blade.php` guideline and a `readable-development` skill, installed into your coding agent by `php artisan boost:install`. Boost 1 installs the guideline on Laravel 10.49 and later; the skill is a Boost 2 addition, which needs Laravel 11.45.3 or later. The docs have an AI Ready section.
+
 ### Fixed
 
 - The quick look on the package page states the file size it formats (1536 bytes: `1.54 KB` by default, `1.5 KiB` with `false` for binary units).
