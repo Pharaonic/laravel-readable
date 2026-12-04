@@ -21,7 +21,11 @@
 composer require pharaonic/laravel-readable
 ```
 
-The service provider is registered automatically. There is nothing to publish.
+The service provider is registered automatically. Publish the translations when you need to change them:
+
+```bash
+php artisan vendor:publish --tag=readable-translations
+```
 
 ## Usage
 
