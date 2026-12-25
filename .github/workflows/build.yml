@@ -43,7 +43,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
     - name: Setup PHP
-      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
       with:
         php-version: ${{ needs.matrix.outputs.lowest }}
         extensions: fileinfo, pdo_sqlite, sqlite3
@@ -64,7 +64,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
     - name: Setup PHP
-      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
       with:
         php-version: ${{ needs.matrix.outputs.lowest }}
         extensions: fileinfo, pdo_sqlite, sqlite3
@@ -85,7 +85,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
     - name: Setup PHP
-      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
       with:
         php-version: ${{ needs.matrix.outputs.lowest }}
         extensions: fileinfo, pdo_sqlite, sqlite3
@@ -125,7 +125,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
     - name: Setup PHP
-      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
       with:
         php-version: ${{ matrix.php }}
         extensions: fileinfo, mbstring, pdo_sqlite, sqlite3, ${{ matrix.intl && 'intl' || ':intl' }}
@@ -146,7 +146,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
     - name: Setup PHP
-      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
       with:
         php-version: ${{ needs.matrix.outputs.lowest }}
         extensions: fileinfo, pdo_sqlite, sqlite3
@@ -167,7 +167,7 @@ jobs:
     - name: Checkout
       uses: actions/checkout@v7
     - name: Setup PHP
-      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
       with:
         php-version: ${{ needs.matrix.outputs.lowest }}
         extensions: fileinfo, pdo_sqlite, sqlite3
